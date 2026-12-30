@@ -82,19 +82,38 @@
             transform: scale(1.1);
         }
 
-        /* Estilo para las imágenes de los servicios */
-        .service-img {
+        /* 1. ESTILOS BASE Y CONTENEDORES */
+        .service-img-container {
             width: 100%;
-            height: 300px;
-            object-fit: cover;
+            height: 350px;           /* Altura por defecto para Teledetección */
+            overflow: hidden;
             border-radius: 1.5rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background-color: #f3f4f6;
+            transition: height 0.4s ease;
+        }
+
+        .service-img-container.portrait-mode {
+            height: 550px;           /* Altura mayor para Agrimensura */
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .service-img-container:hover .service-img {
+            transform: scale(1.03);
         }
 
         /* Ajuste para el logo apaisado de LindAR */
         .nav-logo {
             height: auto;
-            width: 180px; /* Tamaño ideal para leer LindAR */
+            width: 180px;
             max-width: 100%;
             object-fit: contain;
         }
@@ -139,7 +158,7 @@
             <!-- Enlaces Rápidos -->
             <div class="hidden lg:flex gap-6 text-xs font-heading font-bold uppercase tracking-widest">
                 <a href="#inicio" class="text-gray-500 hover:text-lindar-copper py-2 transition-colors">Inicio</a>
-                <a href="#quienes-somos" class="text-gray-500 hover:text-lindar-copper py-2 transition-colors">Quiénes Somos</a>
+                <a href="quienes-somos.html" class="text-gray-500 hover:text-lindar-copper py-2 transition-colors">Quiénes Somos</a>
                 <a href="#nosotros" class="text-gray-500 hover:text-lindar-copper py-2 transition-colors">Equipo</a>
                 <a href="#contacto" class="px-5 py-2 bg-lindar-teal text-white rounded-md hover:bg-lindar-dark transition-colors shadow-md">Contacto</a>
             </div>
@@ -158,30 +177,6 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: QUIÉNES SOMOS + ANTECEDENTES PDF -->
-    <section id="quienes-somos" class="py-20 bg-white border-b border-gray-200">
-        <div class="container mx-auto px-4">
-            <div class="bg-lindar-light/40 border border-lindar-teal/15 rounded-3xl p-8 md:p-12 shadow-sm">
-                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-                    <div class="max-w-3xl">
-                        <span class="text-lindar-copper font-bold uppercase tracking-widest text-xs mb-2 block font-heading">Quiénes Somos</span>
-                        <h2 class="text-3xl md:text-4xl font-heading font-black text-lindar-teal mb-4">Enfoque interdisciplinario en el territorio</h2>
-                        <p class="text-gray-700 text-base leading-relaxed">
-                            Somos un equipo de profesionales con experiencia en distintos ámbitos de Agrimensura, Ingeniería, Sistemas de Información Geográfica y Teledetección. Esta diversidad conforma una mirada interdisciplinaria y flexible, orientada al desarrollo de soluciones técnicas para proyectos territoriales, ambientales y de infraestructura.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                        <a href="docs/LindAR_Antecedentes_Experiencia_Profesional.pdf" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-lindar-teal text-white font-heading font-bold text-sm rounded-xl hover:bg-lindar-dark transition-colors shadow-md">
-                            <span>Ver antecedentes</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- BLOQUE 1: TELEDETECCIÓN Y SIG -->
     <section id="seccion-teledeteccion" class="py-20 bg-gray-50">
         <div class="container mx-auto px-4">
@@ -195,6 +190,7 @@
             <div class="flex flex-wrap gap-3 mb-10">
                 <button id="btn-tele_agro" class="tab-btn active px-5 py-2 rounded-lg border border-gray-200 text-sm font-bold shadow-sm" onclick="showService('tele_agro', 'chart-tele', this)">Agro Precisión</button>
                 <button id="btn-tele_sat" class="tab-btn px-5 py-2 rounded-lg border border-gray-200 text-sm font-bold shadow-sm" onclick="showService('tele_sat', 'chart-tele', this)">Satelital</button>
+                <button id="btn-tele_lidar" class="tab-btn px-5 py-2 rounded-lg border border-gray-200 text-sm font-bold shadow-sm" onclick="showService('tele_lidar', 'chart-tele', this)">LiDAR</button>
                 <!-- DRONES DESACTIVADO (HTML COMENTADO)
                 <button id="btn-tele_drones" class="tab-btn px-5 py-2 rounded-lg border border-gray-200 text-sm font-bold shadow-sm" onclick="showService('tele_drones', 'chart-tele', this)">Drones</button>
                 -->
@@ -339,43 +335,6 @@
         </div>
     </footer>
 
-    <style>
-        /* 1. ESTILOS BASE Y CONTENEDORES */
-        .service-img-container {
-            width: 100%;
-            height: 350px;           /* Altura por defecto para Teledetección */
-            overflow: hidden;
-            border-radius: 1.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            background-color: #f3f4f6;
-            transition: height 0.4s ease; /* Transición suave al cambiar de tamaño */
-        }
-
-        /* Clase especial para formato VERTICAL (Rectangular alto) */
-        .service-img-container.portrait-mode {
-            height: 550px;           /* Altura mayor para que sea más alto que ancho */
-        }
-
-        .service-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;       /* Mantiene el recorte profesional */
-            object-position: center;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .service-img-container:hover .service-img {
-            transform: scale(1.03);
-        }
-
-        .chart-container { position: relative; width: 100%; height: 300px; }
-        html { scroll-behavior: smooth; }
-        .tab-btn { transition: all 0.3s ease; }
-        .animate-in { animation: fadeIn 0.5s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
-
     <script>
         const colors = {
             teal: '#1B4D50',
@@ -408,6 +367,40 @@
                 list: ["Detección de deforestación", "Estudios multitemporales", "Tecnología Radar (MDE/MDD)", "Gestión de riesgos hídricos"],
                 visual: { type: 'image', url: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=800' }
             },
+            tele_lidar: {
+                type: 'lidar',
+                title: "Relevamientos LiDAR: aéreos y terrestres",
+                desc: "Capturamos y procesamos relevamientos tridimensionales con tecnología LiDAR para entregar insumos listos para proyectar: nubes de puntos, archivos CAD, mallas 3D y modelos BIM. El pulso láser penetra aberturas en la vegetación y no depende de la luz ambiental, permitiendo captar el terreno real incluso bajo cobertura vegetal densa.",
+                equipment: [
+                    {
+                        badge: "Aéreo",
+                        name: "DJI Matrice 400 RTK + Zenmuse L3",
+                        img: "img/lidar_aereo.jpg",
+                        alt: "Equipo LiDAR aéreo DJI Matrice 400 RTK con sensor Zenmuse L3",
+                        desc: "Orientado a corredores viales, trazas lineales y grandes superficies. Captura masiva con precisión centimétrica, reduciendo drásticamente los tiempos de campo."
+                    },
+                    {
+                        badge: "Terrestre SLAM",
+                        name: "South ME Plus + GNSS RTK",
+                        img: "img/lidar_terrestre.jpg",
+                        alt: "Escáner LiDAR terrestre de mano South ME Plus SLAM",
+                        desc: "Diseñado para interiores, sectores bajo puentes o pasarelas y zonas sin cobertura aérea, complementando la nube de puntos donde el vuelo pierde densidad."
+                    }
+                ],
+                advantages: [
+                    { title: "Captura masiva", text: "Cientos de miles de puntos por segundo con densidad superior a la topografía clásica." },
+                    { title: "Precisión centimétrica", text: "Lectura fina de microrelieve, estructuras y variaciones del entorno." },
+                    { title: "Menos tiempo en campo", text: "Menor exposición operativa, mayor seguridad y eficiencia de costos." },
+                    { title: "Difícil acceso", text: "SLAM resuelve interiores y pasos inferiores donde el vuelo no llega." }
+                ],
+                applications: [
+                    "Infraestructura vial: corredores, autopistas, puentes y pasarelas",
+                    "Energía: líneas de alta tensión y gasoductos",
+                    "Catastro y regularización dominial",
+                    "Desarrollos inmobiliarios y loteos",
+                    "Proyectos de arquitectura e ingeniería"
+                ]
+            },
             /* DRONES DESACTIVADO (JAVASCRIPT COMENTADO)
             tele_drones: {
                 title: "Drones y LiDAR",
@@ -423,6 +416,71 @@
                 visual: { type: 'image', url: 'img/geomarketing.jpg' }
             }
         };
+
+        function renderLidarBlock(s) {
+            const advantageIcons = [
+                `<svg class="w-4 h-4 text-lindar-copper shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>`,
+                `<svg class="w-4 h-4 text-lindar-copper shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>`,
+                `<svg class="w-4 h-4 text-lindar-copper shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>`,
+                `<svg class="w-4 h-4 text-lindar-copper shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>`
+            ];
+
+            return `
+                <div class="animate-in space-y-10">
+                    <!-- Encabezado y definición -->
+                    <div class="border-b border-gray-100 pb-6">
+                        <h3 class="text-2xl md:text-3xl font-heading font-black text-lindar-teal">${s.title}</h3>
+                        <p class="text-gray-600 mt-3 text-base leading-relaxed">${s.desc}</p>
+                    </div>
+
+                    <!-- Equipos (2 columnas) -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        ${s.equipment.map(eq => `
+                            <article class="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden flex flex-col">
+                                <div class="h-56 w-full bg-lindar-dark/5 overflow-hidden">
+                                    <img src="${eq.img}" alt="${eq.alt}" class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/800x500/1B4D50/FFFFFF/png?text=${encodeURIComponent(eq.badge)}'">
+                                </div>
+                                <div class="p-6 flex-grow flex flex-col">
+                                    <span class="inline-block w-fit text-[11px] font-heading font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-lindar-copper/15 text-lindar-copper mb-3">${eq.badge}</span>
+                                    <h4 class="text-lg font-heading font-bold text-lindar-teal mb-2">${eq.name}</h4>
+                                    <p class="text-sm text-gray-600 leading-relaxed">${eq.desc}</p>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+
+                    <!-- Ventajas frente a los métodos tradicionales -->
+                    <div class="bg-lindar-dark text-white rounded-2xl p-6 md:p-8">
+                        <p class="text-xs font-heading font-bold uppercase tracking-widest text-lindar-copper mb-5">Ventajas frente a los métodos tradicionales</p>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${s.advantages.map((adv, idx) => `
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        ${advantageIcons[idx] || ''}
+                                        <h5 class="font-heading font-bold text-sm text-white">${adv.title}</h5>
+                                    </div>
+                                    <p class="text-xs text-gray-300 leading-relaxed">${adv.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Aplicaciones -->
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <h4 class="font-heading font-bold text-lindar-teal text-base mb-4">Aplicaciones del relevamiento LiDAR</h4>
+                        <ul class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                            ${s.applications.map(app => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-lindar-copper font-bold">✓</span>
+                                    <span>${app}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
 
         function showService(key, chartId, element) {
             const s = services[key];
@@ -444,12 +502,19 @@
                 element.style.color = 'white';
             }
 
-            // LÓGICA DE VISUALIZACIÓN CON DETECCIÓN DE FORMATO
+            if (s.type === 'lidar') {
+                container.className = 'bg-white p-8 md:p-12 rounded-3xl border border-gray-200 shadow-sm';
+                container.innerHTML = renderLidarBlock(s);
+                return;
+            }
+
+            container.className = isAgri
+                ? 'grid lg:grid-cols-2 gap-12 items-center bg-lindar-light/30 p-8 md:p-12 rounded-3xl border border-lindar-teal/10'
+                : 'grid lg:grid-cols-2 gap-12 items-center bg-white p-8 md:p-12 rounded-3xl border border-gray-200 shadow-sm';
+
             let visualHTML = '';
             if (s.visual && s.visual.type === 'image') {
-                // Si la clave empieza con 'agri', añadimos la clase 'portrait-mode'
                 const portraitClass = isAgri ? 'portrait-mode' : '';
-                
                 visualHTML = `
                     <div class="service-img-container ${portraitClass} animate-in">
                         <img src="${s.visual.url}" alt="${s.title}" class="service-img" 
